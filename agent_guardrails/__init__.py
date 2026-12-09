@@ -30,7 +30,7 @@ from agent_guardrails.policy import Decision, Policy, PolicyError, Rule
 from agent_guardrails.schema import validate
 from agent_guardrails.tools import Tool, ToolRegistry, default_tools
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "Agent",
