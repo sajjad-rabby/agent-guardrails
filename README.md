@@ -249,7 +249,7 @@ symlink planted inside the workspace cannot be used to read outside it.
 python -m pytest tests
 ```
 
-178 offline tests, no network, no API key. They cover AST-rejection of every
+180 offline tests, no network, no API key. They cover AST-rejection of every
 unsafe calculator construct, path traversal and symlink escape, the policy
 precedence and default-deny path, approval handlers including EOF and Ctrl-C,
 budget ceilings including the floating-point tolerance case, HTTP retry
@@ -272,7 +272,7 @@ agent_guardrails/
 examples/
   demo_end_to_end.py   six scenarios, no API key required
   policy.json, calculator_schema.json, scripted_responses*.json
-tests/           178 offline tests
+tests/           180 offline tests
 ```
 
 ## Design notes
