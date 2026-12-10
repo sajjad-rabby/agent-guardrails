@@ -194,7 +194,12 @@ def _calculator_handler(expression: str) -> Dict[str, Any]:
     try:
         tree = ast.parse(expression, mode="eval")
     except SyntaxError as exc:
-        raise ToolInputError("invalid expression: %s" % exc.msg) from exc
+        # CPython's own wording for a parser error changed between releases
+        # ("invalid syntax" on 3.10+, "unexpected EOF while parsing" on 3.9),
+        # so the classification is stated here and the interpreter's detail is
+        # appended after it. That keeps the message this tool reports stable
+        # for callers no matter which interpreter runs it.
+        raise ToolInputError("syntax error: %s" % exc.msg) from exc
     try:
         result = _calc_node(tree)
     except ZeroDivisionError as exc:

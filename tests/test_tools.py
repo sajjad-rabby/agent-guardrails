@@ -137,6 +137,19 @@ def test_calculator_rejects_syntax_errors(calc):
         calc.handler(expression="2 +")
 
 
+def test_calculator_syntax_error_message_is_version_stable(calc):
+    """The reported wording must not depend on the CPython version.
+
+    CPython reworded its parser errors between 3.9 and 3.10, so the tool
+    states the classification itself and appends the interpreter detail.
+    """
+    with pytest.raises(ToolInputError) as excinfo:
+        calc.handler(expression="2 +")
+    message = str(excinfo.value).lower()
+    assert message.startswith("syntax error:")
+    assert "syntax" in message
+
+
 def test_calculator_rejects_keyword_arguments(calc):
     with pytest.raises(ToolInputError):
         calc.handler(expression="round(3.14159, ndigits=2)")
